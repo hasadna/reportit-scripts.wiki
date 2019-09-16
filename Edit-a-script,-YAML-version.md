@@ -1,5 +1,5 @@
 ## About
-We are using [The Yaml structure](https://yaml.org/) to simplify the way we describe the conversation between our bot and the user. This page will describe the main principles and blocks, which are tools for doing so. Once you are done editing, just run `../yaml_to_json.py <script yaml path>` and look for your `script.json`
+We are using [The Yaml structure](https://yaml.org/) to simplify the way we describe the conversation between our bot and the user. This page will describe the main principles and snippets, which are tools for doing so. Once you are done editing, just run `../yaml_to_json.py <script YAML path>` and look for your `script.json`
 
 ## Script and general definitions
 
@@ -12,11 +12,11 @@ The first thing to do in a bot script file is to define it as such:
 ```
 
 * `description:` <script-description, free text>    
-provide a general description for human users to understand the context of the upcoming blocks
+provide a general description for human users to understand the context of the upcoming snippets
 * `name:` <script-name, free text>
 provide a short name for the upcoming script
 * `snippets:`
-this command signifies that the upcoming blocks are part of the general script we are defining. 
+this command signifies that the upcoming snippets are part of the general script we are defining. 
 
 ### Comments to differentiate parts for the human editors
 It is hard to understand what is going on in a thread. For that, we should add comments and headers to explain to future readers what is happening in the upcoming lines. Our bot engine will jump over these lines.
@@ -27,7 +27,7 @@ It is hard to understand what is going on in a thread. For that, we should add c
 <blah2 blah2 blah2...>
 ```
 
-## Blocks & Steps
+## Snippets & Steps
 
 ### Define a block
 Each block has a name and a list of steps. <br>
@@ -42,10 +42,10 @@ Each block has a name and a list of steps. <br>
 * `name:` <block name, free text>
 block name should be descriptive. It has two usages: 
 1. For human/editor reading and understanding what is going on.
-2. For jumping between/over blocks, see `goto` below.
+2. For jumping between/over snippets, see `goto` below.
 
 * `steps:` 
-steps are a list of pre-defined commands (see below), but should also be related as inner-blocks - a block inside a block. This way we can define (and understand) the expected flow inside and in between different parts.
+steps are a list of pre-defined commands (see below), but should also be related as inner-blocks - a block inside a snipetts. This way we can define (and understand) the expected flow inside and in between different parts.
 Each step will appear in a new line, with a similar indentation to its siblings' steps. 
 The bot will run from the top block to the bottom unless it meets a `goto` command (see below).
 
