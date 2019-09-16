@@ -154,6 +154,8 @@ the variable name, where the submitted value will be saved and can be recalled o
 * `cmd:` <function name>
 To understand the function and its required parameters, check the code documentation. `params:` is our way to feed in required parameters. `record` is a default parameter for functions that related to the active report and it will be converted to the DB record. all other parameters will be passed to the function as-is as strings.
 
+*Notice*: For technical reasons, it is always better to manifest outputs (i.e. displaying messages or info cards) through the YAML file instead of a code-level function, which should be your last resort, and be focused on logical operations as only, as much as possible.
+
 Currently, these are the available commands (you can find them all in the `subscription` section on the [chatbox.components.ts](https://github.com/hasadna/reportit-agent/blob/master/src/app/chatbox/chatbox.component.ts)):
 1. `showInfoCard`: Retrieve an info card from the database the content ot the user. Parameters: Infocard slug.
 1. `addTask`: Add a task, based on a task template from the DB, to the current report tasks list. Parameters: task template slug. Parameters: `record`, task template slug.
