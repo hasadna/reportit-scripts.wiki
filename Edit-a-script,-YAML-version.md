@@ -45,7 +45,7 @@ block name should be descriptive. It has two usages:
 2. For jumping between/over snippets, see `goto` below.
 
 * `steps:` 
-steps are a list of pre-defined commands (see below), but should also be related as inner-blocks - a block inside a snipetts. This way we can define (and understand) the expected flow inside and in between different parts.
+steps are a list of pre-defined commands (see below), but should also be related as inner-blocks - a block inside a snippet. This way we can define (and understand) the expected flow inside and in between different parts.
 Each step will appear in a new line, with a similar indentation to its siblings' steps. 
 The bot will run from the top block to the bottom unless it meets a `goto` command (see below).
 
@@ -74,10 +74,10 @@ There are three main usages for this method:
 Wait for user free text input, and save into the variable name provided in the `variable` parameter.
 * `variable:` <variable name>
 the variable name, where the submitted value will be saved and can be recalled or overwritten later.
-The default input for wait is a short, one line, string - which means it is submitted once the user clicks the submit button or the Enter key.
+The default input for the wait is a short, one line, string - which means it is submitted once the user clicks the submit button or the Enter key.
 
 #### 2. long strings input
-To define a long string input (i.e. enable user to press Enter for a new line, without submitting the string) use the `long` parameter:
+To define a long string input (i.e. enable the user to press Enter for a new line, without submitting the string) use the `long` parameter:
 ```
           - wait:
               long: true
@@ -119,7 +119,7 @@ The fun part is that each option can also have a `steps` parameter with a list o
 Variable names can be built of letter, numbers, and underscores. 
 We have two types of variable names:
 1. constant variables names: these will consist record values, retrieved from the saved record on the database (i.e a variable named `offender` will consist by default the value of `record.offender`). *Notice:* the system automatically synchronizes with the database, which means that once the constant variable value is updated, it is automatically saved in the database as well.
-2. temporary variables names: these are names for variables we are using for logical checks and do not expect to be saved on the database. It is a good idea to signify them by adding an underscore (for example: `_temporaryVarName`).
+2. temporary variables names: these are names for variables we are using for logical checks and do not expect to be saved on the database. It is a good idea to signify them by adding an underscore (for example `_temporaryVarName`).
 
 
 ### options
@@ -200,5 +200,5 @@ Also, be careful of the indentation.
 * `arg`: <variable name> what is the argument to check the cases against
 * `cases:`<list of relevant cases>.
 start with a `default` scenario, which will run if none of the other cases are relevant
-* `match:` <value> in case the this is the variable value, run the following block. Apart from `match` you can also use `pattern`, which does regular expression matching on the provided value
-
+* `match:` <value> in case the this is the variable value, run the following block. 
+* `pattern`: Apart from `match`, you can also use `pattern`, which does regular expression matching on the provided value (for example ``pattern: (yes)|(absolutely)``)
