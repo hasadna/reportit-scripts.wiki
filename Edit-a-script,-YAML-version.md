@@ -64,6 +64,7 @@ Jump to a named block. After running the block (as long as there is no other `go
 `wait` is the command to hold the script until we get a user's input. 
 `variable` is a parameter to define how to call (and maybe later rewrite) the user's response.
 
+
 There are three main usages for this method:
 
 #### 1. short strings input
@@ -83,6 +84,21 @@ To define a long string input (i.e. enable the user to press Enter for a new lin
               long: true
               variable: allIceCreamTypes
 ```
+
+#### wait parameters: validation & placeholder:
+
+```
+ - wait:
+       variable: whatsapp
+       placeholder: 05x-xxx-yyyy
+       validation: '[-.0-9()/+]{9,16}'
+```
+
+* `placeholder: <string>` is a way to guide the user about the expected input.
+
+* `validation: <Regex>`
+`validation` is a `wait` parameter, intended to prevent user from submitting unauthorized values, using [a Regex](https://regexr.com/).
+
 
 #### 3. predefined options selection
 ```
@@ -105,7 +121,7 @@ The fun part is that each option can also have a `steps` parameter with a list o
         options:
         - show: yes
           steps:
-          - say: In this case you must be some other super hero, please tell us about yourself:
+          - say: In this case, you must be some other super hero, please tell us about yourself:
           - wait:
               long: true
               variable: superHeroBiography
